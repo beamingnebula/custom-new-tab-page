@@ -30,8 +30,11 @@ Open `http://localhost:8000` in your browser.
 
 #### GitHub Pages (Free)
 1. Push to GitHub
-2. Settings → Pages → Select branch → Save
-3. Done! Your site is live at `https://yourusername.github.io/newtab/`
+2. Go to **Settings** → **Pages**
+3. Under **Source**, select **"Deploy from a branch"**
+4. Select branch: `main` and folder: `/ (root)`
+5. Click **Save**
+6. Done! Your site is live at `https://yourusername.github.io/custom-new-tab-page/`
 
 #### Netlify (Free)
 1. Go to [netlify.com/drop](https://app.netlify.com/drop)

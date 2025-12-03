@@ -60,7 +60,9 @@ A beautiful, customizable new tab page for your browser with Google AI search in
 
 ### GitHub Pages
 
-1. **Push your code to GitHub**
+**Important:** You must enable GitHub Pages in your repository settings before the workflow can deploy.
+
+1. **Push your code to GitHub** (if not already done)
    ```bash
    git init
    git add .
@@ -70,13 +72,21 @@ A beautiful, customizable new tab page for your browser with Google AI search in
    ```
 
 2. **Enable GitHub Pages:**
-   - Go to repository Settings → Pages
-   - Select source branch (usually `main`)
-   - Select `/ (root)` folder
-   - Save
+   - Go to your repository on GitHub
+   - Click **Settings** → **Pages** (in the left sidebar)
+   - Under **Source**, select **"GitHub Actions"** (not "Deploy from a branch")
+   - The workflow will automatically deploy on the next push
 
-3. **Access your new tab page:**
-   - URL: `https://yourusername.github.io/newtab/`
+3. **Alternative: Deploy from branch** (simpler, no Actions needed):
+   - Go to **Settings** → **Pages**
+   - Under **Source**, select **"Deploy from a branch"**
+   - Select branch: `main` (or `master`)
+   - Select folder: `/ (root)`
+   - Click **Save**
+
+4. **Access your new tab page:**
+   - URL: `https://yourusername.github.io/custom-new-tab-page/`
+   - (Replace `yourusername` with your GitHub username)
 
 ### Netlify
 
