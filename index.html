@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>New Tab</title>
+
+<!-- FAVICON - Place icon.png in the same folder as this HTML file -->
+<link rel="icon" type="image/png" href="./icon.png" />
+
+<!-- Load configuration -->
+<script src="./config.js"></script>
+
+<style>
+    body {
+        margin: 0;
+        height: 100vh;
+        overflow: hidden; /* Prevent scrolling */
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        /* Place assam1.jpg in the same folder as this HTML file */
+        background: url("./assam1.jpg") no-repeat center center/cover;
+        background-attachment: fixed;
+        font-family: "Segoe UI", sans-serif;
+    }
+
+    .search-container {
+        width: 550px;
+        padding: 18px 25px;
+        display: flex;
+        align-items: center;
+        border-radius: 40px;
+        background: rgba(0, 0, 0, 0.55);
+        box-shadow:
+            0 0 25px rgba(255, 0, 255, 0.4),
+            inset 0 0 20px rgba(255, 0, 255, 0.2);
+        backdrop-filter: blur(12px);
+        transition: 0.3s ease;
+    }
+
+    .search-container:hover {
+        box-shadow:
+            0 0 35px rgba(255, 0, 255, 0.6),
+            inset 0 0 30px rgba(255, 0, 255, 0.3);
+    }
+
+    .search-icon {
+        color: #d179ff;
+        font-size: 22px;
+        margin-right: 10px;
+    }
+
+    input {
+        width: 100%;
+        background: transparent;
+        border: none;
+        outline: none;
+        font-size: 20px;
+        color: #dcd4ff;
+    }
+
+    input::placeholder {
+        color: #c7b7ffcc;
+    }
+</style>
+
+</head>
+<body>
+
+    <form class="search-container" onsubmit="return handleSearch(event)">
+        <span class="search-icon" id="searchIcon">🔍</span>
+        <input type="text" id="searchInput" name="q" placeholder="Search..." autofocus />
+    </form>
+
+    <script>
+        // Get configuration (with fallback defaults)
+        const config = typeof CONFIG !== 'undefined' ? CONFIG : {
+            search: {
+                url: 'https://www.google.com/search',
+                queryParam: 'q',
+                params: {
+                    sca_esv: '33d7c6e47e76292a',
+                    udm: '50',
+                    ntc: '1',
+                    aep: '1'
+                }
+            },
+            ui: {
+                placeholder: 'Search...',
+                searchIcon: '🔍'
+            },
+            behavior: {
+                enableUrlDetection: true,
+                autoFocus: true
+            }
+        };
+
+        // Apply UI configuration
+        document.addEventListener('DOMContentLoaded', function() {
+            const searchInput = document.getElementById('searchInput');
+            const searchIcon = document.getElementById('searchIcon');
+            
+            if (config.ui.placeholder) {
+                searchInput.placeholder = config.ui.placeholder;
+            }
+            
+            if (config.ui.searchIcon) {
+                searchIcon.textContent = config.ui.searchIcon;
+            }
+            
+            if (config.ui.backgroundImage) {
+                document.body.style.backgroundImage = `url("${config.ui.backgroundImage}")`;
+            }
+            
+            if (config.ui.favicon) {
+                const link = document.querySelector('link[rel="icon"]');
+                if (link) {
+                    link.href = config.ui.favicon;
+                }
+            }
+        });
+
+        function buildSearchUrl(query) {
+            const searchConfig = config.search;
+            const url = new URL(searchConfig.url);
+            
+            // Add query parameter
+            url.searchParams.set(searchConfig.queryParam, query);
+            
+            // Add additional parameters if configured
+            if (searchConfig.params) {
+                Object.keys(searchConfig.params).forEach(key => {
+                    url.searchParams.set(key, searchConfig.params[key]);
+                });
+            }
+            
+            return url.toString();
+        }
+
+        function handleSearch(event) {
+            event.preventDefault();
+            const input = document.getElementById('searchInput').value.trim();
+            
+            if (!input) return false;
+            
+            // URL detection (if enabled)
+            if (config.behavior.enableUrlDetection) {
+                const urlPattern = /^(https?:\/\/)?([\w-]+\.)+[\w-]+(\/.*)?$/;
+                const hasSpaces = /\s/.test(input);
+                const hasDot = input.includes('.');
+                const isLocalhost = input.startsWith('localhost');
+                
+                // If it looks like a URL (has a dot, no spaces, matches pattern) or is localhost
+                if (!hasSpaces && (hasDot || isLocalhost) && (urlPattern.test(input) || isLocalhost)) {
+                    // Add https:// if no protocol specified
+                    let url = input;
+                    if (!url.startsWith('http://') && !url.startsWith('https://')) {
+                        url = 'https://' + url;
+                    }
+                    window.location.href = url;
+                    return false;
+                }
+            }
+            
+            // Perform search
+            const searchUrl = buildSearchUrl(input);
+            window.location.href = searchUrl;
+            
+            return false;
+        }
+    </script>
+
+</body>
+</html>

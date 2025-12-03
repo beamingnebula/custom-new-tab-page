@@ -1,0 +1,30 @@
+{
+  "name": "custom-new-tab",
+  "version": "1.0.0",
+  "description": "A beautiful, customizable new tab page with Google AI search integration",
+  "main": "index.html",
+  "scripts": {
+    "start": "npx http-server -p 8000 -o",
+    "dev": "npx http-server -p 8000 -o",
+    "serve": "python -m http.server 8000"
+  },
+  "keywords": [
+    "new-tab",
+    "browser",
+    "search",
+    "google",
+    "custom",
+    "homepage"
+  ],
+  "author": "",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/yourusername/newtab.git"
+  },
+  "bugs": {
+    "url": "https://github.com/yourusername/newtab/issues"
+  },
+  "homepage": "https://github.com/yourusername/newtab#readme"
+}
+

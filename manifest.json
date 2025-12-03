@@ -1,0 +1,16 @@
+{
+  "manifest_version": 3,
+  "name": "Custom New Tab Page",
+  "version": "1.0.0",
+  "description": "A beautiful, customizable new tab page with Google AI search integration",
+  "chrome_url_overrides": {
+    "newtab": "index.html"
+  },
+  "icons": {
+    "16": "icon.png",
+    "48": "icon.png",
+    "128": "icon.png"
+  },
+  "permissions": []
+}
+
